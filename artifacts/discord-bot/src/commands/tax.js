@@ -2,13 +2,8 @@ const {
   ContainerBuilder,
   TextDisplayBuilder,
   SeparatorBuilder,
-  MediaGalleryBuilder,
-  MediaGalleryItemBuilder,
   MessageFlags,
 } = require("discord.js");
-
-const FOOTER =
-  "https://cdn.discordapp.com/attachments/1509746756215111724/1509750254365577216/DASHBOARD.png?ex=6a2584be&is=6a24333e&hm=e3ff303ace0848f32a77a978602dbd961ea50499f5e1d95913f93f6791f6bc1b&";
 
 module.exports = {
   name: "tax",
@@ -41,12 +36,7 @@ module.exports = {
           `### Original Price\n\`\`\`\n${original}\n\`\`\``,
         ),
       )
-      .addSeparatorComponents(new SeparatorBuilder().setDivider(true))
-      .addMediaGalleryComponents(
-        new MediaGalleryBuilder().addItems(
-          new MediaGalleryItemBuilder().setURL(FOOTER),
-        ),
-      );
+      .addSeparatorComponents(new SeparatorBuilder().setDivider(true));
 
     await message.channel.send({
       components: [container],
