@@ -1,12 +1,13 @@
 modules = ["nodejs-24"]
 
 [deployment]
-router = "application"
-deploymentTarget = "autoscale"
+deploymentTarget = "vm"
 
-[deployment.postBuild]
-args = ["pnpm", "store", "prune"]
-env = { "CI" = "true" }
+[deployment.run]
+args = ["pnpm", "--filter", "@workspace/discord-bot", "run", "dev"]
+
+[deployment.build]
+args = ["pnpm", "install", "--frozen-lockfile"]
 
 [workflows]
 runButton = "Project"
